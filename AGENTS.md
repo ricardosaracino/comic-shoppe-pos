@@ -2,7 +2,7 @@
 
 ## Start here
 
-[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE)
+[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE) · [Handoffs](handoffs/README.md)
 
 Run `git status --short` and review the relevant diff before editing. Preserve unrelated changes.
 
@@ -14,6 +14,29 @@ Run `git status --short` and review the relevant diff before editing. Preserve u
 
 These rules apply throughout `comic-shoppe-pos`. Read the [README](README.md) and the relevant
 part of the [technical proposal](Windows_POS_Intranet_Proposal.pdf) before changing a workflow.
+
+## Git permissions
+
+- Leave edits unstaged for review by default. A request to commit authorizes staging and committing the requested work. A request to push also authorizes the necessary commit and a normal push to the requested branch, including `main` when specified.
+- Apply permission only to the repositories and changes in the current request. For a multi-project request, check each repository separately. Preserve unrelated staged, unstaged and untracked work.
+- Review the diff, run applicable checks and verify the destination before pushing. If the remote advances, inspect the new commits and revalidate the combined result. Verify the remote commit and report CI failures or pending checks.
+- Get separate explicit authorization for history rewrites, force pushes, tags, releases, signing, store submissions and deployments. A Git push alone grants none of these permissions.
+
+## Handoff lifecycle
+
+Use the [handoff index](handoffs/README.md) as the source of status. Read the relevant brief and check the current branch before resuming work. Keep one row per brief and update it in the same change as the work.
+
+- **Planned** records a proposal. **In progress** means work has started. **Blocked** names the dependency and what would unblock it.
+- **Partial** separates working behaviour from outstanding scope. **Implemented** requires a link to the implementation or delivered document and verification evidence. Record release status separately.
+- **Archived** retains the history of a retired or superseded item. Link its replacement or explain why it ended. Reopen the existing item if work resumes.
+
+For a new brief, use `handoffs/<topic>.md`. Record the goal, owning component, current behaviour, remaining work, relevant files, checks and results, and the next concrete action. Keep secrets and personal data out of examples. Use the existing guide directly when it already covers the topic.
+
+## Continuous integration
+
+[CI](.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. Run `python .github/check_docs.py` from the repository root with Python 3.10 or newer to check local file links, JSON examples and handoff coverage.
+
+CI also checks the linked proposal PDF header and end marker. Add application checks with the first implementation. Keep checkout and migration scenarios in [checks before handoff](#checks-before-handoff).
 
 ## Scope and workflow
 
@@ -248,9 +271,6 @@ based only on a build.
 
 ## Git and commit messages
 
-- Leave changes unstaged and uncommitted for review. Never create or amend a commit, tag,
-  push or publish a release on your own.
-- After changes, review staged, unstaged and untracked work. Suggest one commit message covering
-  all pending work unless the user requests a narrower scope.
+- After changes, review staged, unstaged and untracked work. Suggest one commit message for the requested work if it remains uncommitted.
 - Use a concise imperative title, a blank line and one hyphen bullet per logical change in
   a single copyable block. Omit prefixes, emojis, trailing periods and AI attribution.
