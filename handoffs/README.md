@@ -1,6 +1,6 @@
 # Comic Shoppe POS handoffs
 
-[Lifecycle and status definitions](../AGENTS.md#handoff-lifecycle) · [CI checks](../AGENTS.md#continuous-integration)
+[Lifecycle and status definitions](../AGENTS.md#handoff-lifecycle)
 
 This is a planning repository. Only the proposal is complete. Status describes the linked scope on `main`. Confirm deployment or store availability separately.
 
