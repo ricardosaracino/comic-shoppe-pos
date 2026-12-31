@@ -1,5 +1,17 @@
 # Agent instructions for Comic Shoppe POS
 
+## Start here
+
+[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE)
+
+Run `git status --short` and review the relevant diff before editing. Preserve unrelated changes.
+
+| Task                 | Where to start                                                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project status       | Read the [proposal](Windows_POS_Intranet_Proposal.pdf) and [architecture](README.md#architecture). This is a design repository with no executable application yet.   |
+| Transaction boundary | Review [checkout](README.md#checkout) and [validation](#validation-and-errors) together. Trace a lost reply and two registers trying to sell the last copy.          |
+| Verification         | Use [checks before handoff](#checks-before-handoff). For [Access migration](README.md#access-migration), distinguish proposed mappings from verified schema details. |
+
 These rules apply throughout `comic-shoppe-pos`. Read the [README](README.md) and the relevant
 part of the [technical proposal](Windows_POS_Intranet_Proposal.pdf) before changing a workflow.
 
@@ -227,6 +239,12 @@ based only on a build.
 - Include the [MIT License](LICENSE) in source and binary releases. Preserve upstream licenses
   and record bundled third-party notices in `THIRD-PARTY-NOTICES.txt` before distribution.
   Check redistribution rights for drivers and installer components.
+
+## Documentation and handoff
+
+- Keep the README introduction and navigation above the detailed sections. Preserve section anchors, examples and third-party notices.
+- Check relative links, heading targets and the final diff. Keep policy wording and licensing terms intact during layout changes.
+- Summarize the change, checks run, remaining risks and next step if work is unfinished. Identify unverified assumptions about hardware, store data and the local network.
 
 ## Git and commit messages
 

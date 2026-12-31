@@ -1,9 +1,5 @@
 # Comic Shoppe POS
 
-**[Technical proposal (PDF)](Windows_POS_Intranet_Proposal.pdf)** · [Architecture](#architecture) ·
-[Checkout](#checkout) · [Store operations](#store-operations) · [Access migration](#access-migration) ·
-[Offline rollout](#offline-rollout) · [Agent instructions](AGENTS.md) · [License](#license)
-
 Comic Shoppe POS is a planned Windows point-of-sale system for a comic shop with two or more
 registers. Every register will use the same catalogue, stock balances and sales history over
 the store’s local network. All store operations must work without an internet connection.
@@ -11,6 +7,10 @@ the store’s local network. All store operations must work without an internet 
 **Project status — planning.** This repository contains the
 [December 23, 2026 proposal](Windows_POS_Intranet_Proposal.pdf) and engineering standards.
 There is no application to install or build yet.
+
+**[Technical proposal (PDF)](Windows_POS_Intranet_Proposal.pdf)** · [Architecture](#architecture) · [Checkout](#checkout) · [Store operations](#store-operations) · [Access migration](#access-migration) · [Offline rollout](#offline-rollout)
+
+[Privacy policy](PRIVACY.md) · [MIT license](LICENSE) · [Agent guide](AGENTS.md)
 
 ## Architecture
 
@@ -102,8 +102,6 @@ Access files, backups, credentials and local settings out of Git.
 
 ## License
 
-Comic Shoppe POS is licensed under the [MIT License](LICENSE).
-
-Copyright (c) 2026 Ricardo Saracino.
+[MIT License](LICENSE) · Copyright © 2026 Ricardo Saracino
 
 Third-party software and drivers retain their own licenses and notices.
